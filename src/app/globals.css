@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f8fafc;
+  --foreground: #0f172a;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
+  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+/* ==========================================
+   STYLING KHUSUS CETAK DKN REKAPITULASI (PRINT)
+   ========================================== */
+@media print {
+
+  /* 1. Sembunyikan elemen UI Web (Sidebar, Navbar, Button, Tab, Dropdown) */
+  aside,
+  nav,
+  header,
+  button,
+  .no-print,
+  [role="navigation"],
+  input,
+  select {
+    display: none !important;
+  }
+
+  /* 2. Atur halaman cetak penuh ke lebar kertas (A4 Landscape) */
+  @page {
+    size: A4 landscape;
+    margin: 10mm 15mm;
+  }
+
+  body,
+  main,
+  #__next,
+  div {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* 3. Format Tabel & Konten Utama */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-top: 10px !important;
+  }
+
+  th, td {
+    border: 1px solid #000000 !important;
+    padding: 6px 8px !important;
+    font-size: 10pt !important;
+    color: #000000 !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    font-weight: bold !important;
+    text-align: center !important;
+  }
+
+  /* Hindari baris tabel terpotong di tengah halaman */
+  tr {
+    page-break-inside: avoid;
+  }
+
+  /* 4. Paksa Tampilan Cetak Elemen Khusus Print */
+  .print-only {
+    display: block !important;
+  }
 }
